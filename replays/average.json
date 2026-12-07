@@ -1,0 +1,67 @@
+{
+  "case_id": "average",
+  "task": "Investigate this program and explain the most important result to a beginner.",
+  "model": "None \u2014 human-authored tool demonstration",
+  "created_at": "2026-12-07T17:44:59.030278+00:00",
+  "origin": "tool_demonstration",
+  "tool_calls": 2,
+  "model_calls": 0,
+  "error": null,
+  "observations": {
+    "inspect_case": {
+      "case_id": "average",
+      "requirements": [
+        "Input is a list of ordinary finite numbers.",
+        "Return the arithmetic mean for a nonempty list.",
+        "For [2, 4, 6], return 4. For [5], return 5.",
+        "For an empty list, raise ValueError with any appropriate message."
+      ],
+      "source_code": "def calculate_average(numbers):\n    total = 0\n    for number in numbers:\n        total += number\n    return total / len(numbers)\n",
+      "test_code": "import pytest\nfrom sample_code.average import calculate_average\n\n\ndef test_average_of_three_numbers():\n    # Arrange\n    numbers = [2, 4, 6]\n    # Act\n    actual = calculate_average(numbers)\n    # Assert\n    assert actual == 4\n\n\ndef test_average_of_one_number():\n    assert calculate_average([5]) == 5\n\n\ndef test_average_of_empty_list():\n    with pytest.raises(ValueError):\n        calculate_average([])\n"
+    },
+    "run_checks": {
+      "case_id": "average",
+      "status": "not_passed",
+      "exit_code": 1,
+      "command": "python -m pytest -q tests/test_average.py --tb=short",
+      "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________ test_average_of_empty_list __________________________\ntests\\test_average.py:20: in test_average_of_empty_list\n    calculate_average([])\nsample_code\\average.py:5: in calculate_average\n    return total / len(numbers)\n           ^^^^^^^^^^^^^^^^^^^^\nE   ZeroDivisionError: division by zero\n=========================== short test summary info ===========================\nFAILED tests/test_average.py::test_average_of_empty_list - ZeroDivisionError:...\n1 failed, 2 passed in 0.05s\n"
+    }
+  },
+  "trace": [
+    {
+      "action": "inspect_case",
+      "reason": "Human-selected demonstration: read the written contract.",
+      "result": {
+        "case_id": "average",
+        "requirements": [
+          "Input is a list of ordinary finite numbers.",
+          "Return the arithmetic mean for a nonempty list.",
+          "For [2, 4, 6], return 4. For [5], return 5.",
+          "For an empty list, raise ValueError with any appropriate message."
+        ],
+        "source_code": "def calculate_average(numbers):\n    total = 0\n    for number in numbers:\n        total += number\n    return total / len(numbers)\n",
+        "test_code": "import pytest\nfrom sample_code.average import calculate_average\n\n\ndef test_average_of_three_numbers():\n    # Arrange\n    numbers = [2, 4, 6]\n    # Act\n    actual = calculate_average(numbers)\n    # Assert\n    assert actual == 4\n\n\ndef test_average_of_one_number():\n    assert calculate_average([5]) == 5\n\n\ndef test_average_of_empty_list():\n    with pytest.raises(ValueError):\n        calculate_average([])\n"
+      },
+      "next": "Human-selected test execution."
+    },
+    {
+      "action": "run_checks",
+      "reason": "Human-selected demonstration: compare the actual behavior with the contract.",
+      "result": {
+        "case_id": "average",
+        "status": "not_passed",
+        "exit_code": 1,
+        "command": "python -m pytest -q tests/test_average.py --tb=short",
+        "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________ test_average_of_empty_list __________________________\ntests\\test_average.py:20: in test_average_of_empty_list\n    calculate_average([])\nsample_code\\average.py:5: in calculate_average\n    return total / len(numbers)\n           ^^^^^^^^^^^^^^^^^^^^\nE   ZeroDivisionError: division by zero\n=========================== short test summary info ===========================\nFAILED tests/test_average.py::test_average_of_empty_list - ZeroDivisionError:...\n1 failed, 2 passed in 0.05s\n"
+      },
+      "next": "Explain the observed results in the saved example."
+    }
+  ],
+  "report": {
+    "requirement": "For an empty list, raise ValueError with any appropriate message.",
+    "evidence_excerpt": "1 failed, 2 passed in 0.05s",
+    "finding": "The empty-list check failed because division by zero raises ZeroDivisionError. The written contract requires ValueError for an empty list.",
+    "next_step": "Consider checking for an empty list before division in a separate copy and rerun the supplied checks.",
+    "limitation": "Only the bundled tests were run. Passing supplied checks is not proof that every possible input works."
+  }
+}
